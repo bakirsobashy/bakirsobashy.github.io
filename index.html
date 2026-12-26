@@ -639,6 +639,52 @@ footer .wrap {
           </figure>
         </article>
 
+        <article class="sheet" id="selfa">
+          <div class="sheet-text">
+            <div class="meta"><span class="status off">Not launched yet</span><span class="kind">CI on every push</span></div>
+            <div class="sheet-title">
+              <h3>Selfa <span lang="ar" dir="rtl">سلفة</span></h3>
+              <p>Shared record book for rotating savings groups in Iraq</p>
+            </div>
+            <p>In a selfa, everyone pays in each round and one member takes the whole pot, until each has had a turn. The app records who paid and whose turn it is, and gives every member a private page with no account to create. It only keeps records and never holds or moves money. It works in Arabic and English.</p>
+            <ul class="feats">
+              <li>Double-entry money book: PostgreSQL itself refuses an entry that doesn't add up to zero, or any change to an old one</li>
+              <li>A draw anyone can check: the server publishes a SHA-256 code before the names are added, and each phone works the order out again</li>
+              <li>CI plays 40 random groups to the end, with part payments, swaps and people leaving, and every balance must finish at zero</li>
+              <li>Pressing a button twice records one payment, and two people acting at once can't hand over the same pot twice</li>
+            </ul>
+            <ul class="stack" aria-label="Built with">
+              <li>TypeScript</li><li>NestJS 12</li><li>PostgreSQL</li><li>Prisma</li><li>Zod</li><li>React 19</li><li>Tailwind CSS</li><li>Playwright</li><li>Docker</li>
+            </ul>
+          </div>
+          <figure class="dwg" aria-label="Drawing of Selfa: phones of the organiser and members call a NestJS app that stores data in PostgreSQL, and a worker takes its jobs from the same database to print PDFs and check the money book every night">
+            <div class="node-row">
+              <div class="node"><b>Organiser</b><span>Signs in, records payments</span></div>
+              <div class="node"><b>Members</b><span>Private link, no account</span></div>
+            </div>
+            <div class="merge" aria-hidden="true"></div>
+            <div class="wire" data-label="HTTPS" aria-hidden="true"></div>
+            <div class="zone">
+              <span class="zone-label">Docker Compose</span>
+              <div class="node hot">
+                <b>NestJS app</b><span>React pages, API and business rules</span>
+                <ul class="mods" aria-label="Modules"><li>auth</li><li>circles</li><li>ledger</li><li>links</li><li>papers</li></ul>
+              </div>
+              <div class="wire" data-label="SQL" aria-hidden="true"></div>
+              <div class="node hot"><b>PostgreSQL</b><span>Money rules as triggers, and the job queue</span></div>
+              <div class="wire" data-label="jobs" aria-hidden="true"></div>
+              <div class="node hot"><b>Worker</b><span>Arabic PDFs, nightly check of the money book</span></div>
+            </div>
+            <figcaption>The savings groups work today. Personal debts and shop installments are planned next.</figcaption>
+          </figure>
+          <div class="shots" role="group" aria-label="Screenshots of Selfa with sample data" tabindex="0">
+            <figure><img src="assets/selfa/round.webp" width="640" height="1170" loading="lazy" alt="Round screen: a ring of ten turns with the sixth one current, 500,000 of 900,000 dinars arrived, and a button to hand the pot to Maryam Qasim"><figcaption>One round: what arrived, and whose turn it is</figcaption></figure>
+            <figure><img src="assets/selfa/draw.webp" width="640" height="1170" loading="lazy" alt="Turns screen: the message The draw is right, above the code shared before the draw and the secret behind it"><figcaption>The phone checks that the draw was fair</figcaption></figure>
+            <figure><img src="assets/selfa/member-page.webp" width="640" height="1170" loading="lazy" alt="A member's private page: their turn, what they pay now, and a payment waiting for the organiser to confirm"><figcaption>A member's own page</figcaption></figure>
+            <figure><img src="assets/selfa/round-arabic.webp" width="640" height="1170" loading="lazy" alt="The round screen in Arabic, laid out from right to left"><figcaption>The same round in Arabic</figcaption></figure>
+          </div>
+        </article>
+
         <article class="sheet" id="shop-order">
           <div class="sheet-text">
             <div class="meta"><span class="status off">Not launched yet</span><span class="kind">CI on every push</span></div>
